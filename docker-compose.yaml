@@ -1,0 +1,14 @@
+services:
+  node:
+    image: [image]:[version]
+    restart: always
+  nginx:
+      container_name: helloworld
+      image: nginx:1-alpine
+      ports:
+        - "80:80" # trafick to nginx container
+        - "81:81" # nginx config
+        - "443:443" # ssl
+      restart: always
+      depends_on:
+        - node
